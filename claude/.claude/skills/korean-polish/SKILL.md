@@ -39,7 +39,7 @@ project wins.
    `survey.md` or `corrections.md`), and ask which lines read as
    machine-written and why. Keep what holds up against the rules. For a
    pasted draft, you are the fresh eyes.
-5. **Report, in Korean.** The text in a quote block, ready to paste (if it
+5. **Report, in Korean.** The text in a code block, ready to copy (if it
    went into a file, name the file instead); then each change with its
    reason, one line each (for text Claude wrote, what the fresh-eyes pass
    changed); then suggestions; then each fact the sources don't cover,
@@ -48,14 +48,16 @@ project wins.
    they rewrite or reject Claude's wording, or state a preference. Never
    learn from a pasted draft; it may come from another AI. Log each
    correction in `corrections.md`, led by the rule it bears on, with its
-   before and after, no date. Then change `rules.md` only as far as the
-   correction calls for: one that contradicts a rule rewrites or deletes
-   that rule, never adds an exception to it; one no rule covers adds a
-   rule of a line or two with at most one example; one a rule already
-   covers leaves `rules.md` alone. Tell the user where it went: a rule
-   about one project (its register, its sources) goes in that project's
-   rules; anything else goes in `rules.md` (check `survey.md` and
-   `corrections.md` first, which may already have its evidence). This
-   skill lives in the dotfiles repo
+   before and after, no date. This repo is personal: from a work message,
+   log only the wording, with no names, products, or internal terms. Then
+   change `rules.md` only as far as the correction calls for: one that
+   contradicts a rule rewrites or deletes that rule, never adds an
+   exception to it; one no rule covers adds a rule of a line or two with
+   at most one example; one a rule already covers leaves `rules.md`
+   alone. Tell the user where it went: a rule about one project (its
+   register, its sources) goes in that project's rules; anything else
+   goes in `rules.md` (check `survey.md` and `corrections.md` first,
+   which may already have its evidence). This skill lives in the
+   dotfiles repo
    (`~/Developer/Projects/dotfiles/claude/.claude/skills/korean-polish/`);
    edit it there.

@@ -1,8 +1,8 @@
 # Corrections
 
 The user's corrections behind `rules.md`, grouped like it, each led by the
-rule it backs. Read this when changing a rule (the skill's step 6), not
-when applying the rules.
+rule it backs; corrections to the skill's own steps come last. Read this
+when changing a rule (the skill's step 6), not when applying the rules.
 
 ## All text
 
@@ -11,7 +11,9 @@ when applying the rules.
 - **The user's length.** On leetcode notes, Claude's drafts averaged 11.6
   sentences and the user's own 5.9. A 4,141-character blog post read long
   to the user though it sat mid-range for their blog; they approved
-  cutting it to 3,454.
+  cutting it to 3,454. A first message to another team read long to the
+  user at five paragraphs; after Claude cut it, they dropped one more
+  paragraph before sending.
 - **Words that fit what they describe.** In a service notice, the user
   found "써 주신 덕분에 불편한 곳을 많이 찾았어요" awkward; it became
   "고칠 점을 많이 알게 됐어요".
@@ -32,6 +34,9 @@ when applying the rules.
   주면 고맙겠다" like 반말; it became "버그 제보는 이슈로 받고 있다".
 - **Name the thing people know.** The user added "(사리, 조금)" after
   "밀물, 썰물".
+- **Ask the question itself.** In a work message, the user changed "더
+  필요한 값이 있으면 알려 주세요" to "더 필요한 값이 있을까요?" and "전부
+  받으시는 편이 낫다면 말씀해 주세요" to "전부 받으시는 편이 나을까요?".
 
 ## Replies
 
@@ -42,3 +47,10 @@ when applying the rules.
   GitHub reply, they kept "정리해 줬습니다", "에러가 납니다", "덜 헷갈릴 것
   같습니다" over a fresh-eyes rewrite to "정리해 줬어요", "에러가 나요",
   "좋겠어요"; an all-해요체 reply reads to them like a blog post.
+
+## The skill's steps
+
+- **Step 5, a code block.** The user asked for the text in a form that
+  copies clean: the quote block's ▎ marks came along when copied.
+- **Step 6, no work content.** The user asked to log corrections from work
+  messages without the messages themselves.
