@@ -43,5 +43,14 @@ what went stale.
 
 ## 5. This Machine
 
-macOS with a BSD userland, so GNU-only tools are missing - no `fd`, no
-`sed -i` without a suffix argument. `timeout` exists (BSD, /usr/bin).
+macOS with a BSD userland: no `fd`, `sed -i` needs a suffix argument,
+`seq` prints large numbers as `7.27e+06` (use `seq -f %.0f`).
+
+The shell is zsh. These fail silently, so treat "0 matches" as a reason to
+cross-check:
+- `$var` is not word-split; pass lists as `"${arr[@]}"`.
+- Arrays are 1-based; `${arr[0]}` is empty.
+- `:` after an unbraced `$var` may be a modifier (`:h`, `:t`); write `${dir}:tmp`.
+
+A `\uXXXX` in a tool input is decoded before the shell sees it, even in a
+quoted heredoc; when the literal must survive, build it in code (`chr(92) + "u..."`).
