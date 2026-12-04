@@ -1,4 +1,5 @@
 {
+  "syncClaudeAiSkills": false,
   "syncClaudeAiPlugins": false,
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
@@ -13,6 +14,14 @@
     "defaultMode": "bypassPermissions"
   },
   "model": "opus",
+  "skillOverrides": {
+    "dataviz": "user-invocable-only",
+    "claude-api": "user-invocable-only",
+    "claude-approvals": "user-invocable-only",
+    "plugin-authoring": "user-invocable-only",
+    "fewer-permission-prompts": "user-invocable-only",
+    "schedule": "user-invocable-only"
+  },
   "statusLine": {
     "type": "command",
     "command": "$HOME/.claude/statusline.sh",
@@ -21,10 +30,10 @@
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
     "playwright@claude-plugins-official": true,
-    "claude-md-management@claude-plugins-official": true,
     "firebase@claude-plugins-official": true,
     "hyperclaude@hyperclaude": true,
-    "plugin-dev@claude-plugins-official": true
+    "plugin-dev@claude-plugins-official": false,
+    "cc-plugin-telemetry@builtin": false
   },
   "extraKnownMarketplaces": {
     "hyperclaude": {

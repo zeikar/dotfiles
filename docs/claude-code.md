@@ -20,14 +20,15 @@ project-scope command already ran, restore `enabledPlugins` from git.
 
 ## claude.ai skill sync: `skills/synced/`, `skills/.trash/`
 
-Since Claude Code 2.1.277, a terminal session signed in with a claude.ai account
-downloads that account's skills into `~/.claude/skills/synced/<org>_<account>/`,
-re-syncs about every 10 minutes, and moves removed skills to `~/.claude/skills/.trash/`.
-Both are gitignored: an account-specific cache, and `docx`/`pdf`/`pptx`/`xlsx` in it are
-proprietary-licensed.
+`settings.json` sets `"syncClaudeAiSkills": false`, so every machine using these
+dotfiles opts out: at the next start Claude Code moves already-synced skills to
+`~/.claude/skills/.trash/` and stops loading them. Both dirs are gitignored: an
+account-specific cache, and `docx`/`pdf`/`pptx`/`xlsx` in it are proprietary-licensed.
 
+If sync is turned back on (Claude Code 2.1.277+, signed in with a claude.ai account):
+
+- It downloads the account's skills into `~/.claude/skills/synced/<org>_<account>/`,
+  re-syncs about every 10 minutes, and moves removed skills to `.trash/`.
 - `docx`, `pdf`, `pptx` and `xlsx` always sync; the rest follow the skill toggles in
   claude.ai settings.
 - Don't delete files in `synced/` by hand; the next sync brings them back.
-- To opt out, set `"syncClaudeAiSkills": false`: in `settings.json` it applies to every
-  machine using these dotfiles; in a workspace's `.claude/settings.local.json`, only there.
