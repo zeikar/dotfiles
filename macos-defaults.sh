@@ -2,6 +2,8 @@
 
 set -euo pipefail
 
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
 echo "Applying macOS defaults..."
 
 # Disable press-and-hold so key repeat works in editors and terminals.
@@ -65,5 +67,8 @@ defaults write com.apple.screencapture disable-shadow -bool true
 killall Finder || true
 killall Dock || true
 killall SystemUIServer || true
+
+# Default apps by file extension; the list lives in default-apps.swift.
+swift "$SCRIPT_DIR/default-apps.swift" || echo "⚠️  Some default apps were not set." >&2
 
 echo "macOS defaults applied. Some changes may require logout/restart."

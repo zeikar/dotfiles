@@ -13,7 +13,8 @@ zsh, Brewfile, and macOS defaults.
 - `vscode/` keeps the last VS Code settings for reference; VS Code is uninstalled and
   `install.sh` doesn't stow it
 - `Brewfile` for package reproducibility
-- `macos-defaults.sh` for common macOS preferences
+- `macos-defaults.sh` for common macOS preferences, including default apps by
+  file extension (`default-apps.swift`)
 
 Machine-specific secrets stay outside the repo:
 
@@ -69,6 +70,11 @@ chmod +x macos-defaults.sh
 ./macos-defaults.sh
 ```
 
+The last step sets default apps. macOS asks you to confirm each file type that
+changes, up to fourteen on a fresh Mac; the step stops if a dialog goes unanswered for
+60 seconds. Apps missing from the Mac, such as GarageBand before it is installed
+from the App Store, are skipped with a warning.
+
 ## Local-only files
 
 Example `~/.zshrc.local`:
@@ -100,6 +106,7 @@ dotfiles/
 ├── codex/
 │   └── .codex/
 │       └── AGENTS.md  # shared global guidelines (Codex reads it directly, Claude imports it)
+├── default-apps.swift # default app per file extension, run by macos-defaults.sh
 ├── docs/
 │   ├── assets/        # social-preview.jpg, rendered from src/hero.html by src/render.sh
 │   └── claude-code.md # what Claude Code writes into this repo, and what to do with it
