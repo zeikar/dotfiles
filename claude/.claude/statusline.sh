@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Claude Code status line — multi-line rich layout.
-#   Line 1: model·effort · context bar+% · dir · git branch/status · worktree · PR · cost · duration
+#   Line 1: model·effort · context bar+% used/window · dir · git branch/status · worktree · PR · cost · duration
 #   Line 2: Claude rate limits (5h/7d + reset)
 #   Line 3: Codex rate limits (5h/7d + reset) · reset credits — once fetched
 # Lines 2-3 share fixed-width columns so they read as one table.
@@ -13,15 +13,18 @@ input=$(cat)
 # Join with the unit-separator control char (0x1f). A non-whitespace IFS
 # preserves empty fields (a whitespace IFS like tab collapses adjacent ones).
 IFS=$'\037' read -r \
-  MODEL EFFORT DIR WORKTREE SESSION PCT \
+  MODEL MODELID EFFORT DIR WORKTREE SESSION PCT CTXTOK CTXWIN \
   R5 R5RESET R7 R7RESET COST DURMS PRNUM PRSTATE \
   < <(printf '%s' "$input" | jq -r '
     [ (.model.display_name // "?"),
+      (.model.id // ""),
       (.effort.level // ""),
       (.workspace.current_dir // "."),
       (.workspace.git_worktree // ""),
       (.session_id // "nosession"),
       (.context_window.used_percentage // 0 | floor),
+      (.context_window.total_input_tokens // 0 | floor),
+      (.context_window.context_window_size // 0 | floor),
       (.rate_limits.five_hour.used_percentage  // ""),
       (.rate_limits.five_hour.resets_at        // ""),
       (.rate_limits.seven_day.used_percentage  // ""),
@@ -72,6 +75,48 @@ fmt_dur() {
   else printf '%ds' "$s"; fi
 }
 
+# Token count as 950 / 94k / 1M / 1.5M.
+fmt_tok() {
+  local t
+  if   [ "$1" -lt 1000 ];   then printf '%d' "$1"
+  elif [ "$1" -lt 999500 ]; then printf '%dk' $((($1 + 500) / 1000))
+  else
+    t=$((($1 + 50000) / 100000))   # tenths of a million
+    if [ $((t % 10)) -eq 0 ]; then printf '%dM' $((t / 10))
+    else printf '%d.%dM' $((t / 10)) $((t % 10)); fi
+  fi
+}
+
+# "500k" / "1M" / "400000" -> tokens; empty for "auto", anything unparsable,
+# or below the 100000 minimum Claude Code accepts.
+to_tok() {
+  printf '%s' "$1" | awk '
+    { gsub(/^[ \t]+|[ \t]+$/, ""); n = "" }
+    /^[0-9]+(\.[0-9]+)?[kK]$/ { n = $0 * 1000 }
+    /^[0-9]+(\.[0-9]+)?[mM]$/ { n = $0 * 1000000 }
+    /^[0-9]+$/                { n = $0 + 0 }
+    n != "" && n >= 100000    { printf "%d", n }'
+}
+
+# used_percentage counts against the auto-compact window, which stdin doesn't
+# carry (context_window_size is the model's full window). Approximate Claude
+# Code's resolution: env var, then ~/.claude/settings.json per model, then
+# global; "auto" is 400K on models whose window is larger. Capped at the model's
+# window. Project, local and managed settings aren't read, so a window set there
+# shows the wrong denominator (the % stays right).
+ctx_window() {
+  local w
+  w=$(to_tok "$CLAUDE_CODE_AUTO_COMPACT_WINDOW")
+  [ -z "$w" ] && w=$(to_tok "$(jq -r --arg m "$MODELID" \
+      '.modelSettings[$m].autoCompactWindow // .autoCompactWindow // "auto"' \
+      "$HOME/.claude/settings.json" 2>/dev/null)")
+  if [ -z "$w" ]; then
+    w=$CTXWIN; [ "$w" -gt 400000 ] && w=400000
+  fi
+  [ "$CTXWIN" -gt 0 ] && [ "$w" -gt "$CTXWIN" ] && w=$CTXWIN
+  printf '%s' "$w"
+}
+
 # Seconds since a file was last modified; very large if it doesn't exist.
 file_age() {
   local m
@@ -87,6 +132,8 @@ line1="${CYAN}${B}${MODEL}${R}"
 # not a rate limit
 PCT=${PCT%%.*}; [ -z "$PCT" ] && PCT=0
 line1+="  ${DIM}ctx${R} $(bar_color "$PCT" "$CYAN" 90)$(make_bar "$PCT" "$CTX_BAR_W")${R} ${PCT}%"
+# used/window; skipped until the first API response reports a window size
+[ "${CTXWIN:-0}" -gt 0 ] && line1+=" ${DIM}$(fmt_tok "${CTXTOK:-0}")/$(fmt_tok "$(ctx_window)")${R}"
 
 line1+="  📁 ${DIR##*/}"
 
