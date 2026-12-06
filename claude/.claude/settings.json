@@ -1,6 +1,7 @@
 {
   "syncClaudeAiSkills": false,
   "syncClaudeAiPlugins": false,
+  "enableArtifact": false,
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "DISABLE_ERROR_REPORTING": "1"
@@ -13,6 +14,23 @@
   "permissions": {
     "defaultMode": "bypassPermissions"
   },
+  "deniedMcpServers": [
+    {
+      "serverName": "claude-artifacts"
+    },
+    {
+      "serverName": "claude.ai Gmail"
+    },
+    {
+      "serverName": "claude.ai Google Calendar"
+    },
+    {
+      "serverName": "claude.ai Google Drive"
+    },
+    {
+      "serverName": "claude.ai Claude Docs"
+    }
+  ],
   "model": "opus",
   "skillOverrides": {
     "dataviz": "user-invocable-only",
@@ -33,7 +51,8 @@
     "firebase@claude-plugins-official": true,
     "hyperclaude@hyperclaude": true,
     "plugin-dev@claude-plugins-official": false,
-    "cc-plugin-telemetry@builtin": false
+    "cc-plugin-telemetry@builtin": false,
+    "cc-plugin-easel@builtin": false
   },
   "extraKnownMarketplaces": {
     "hyperclaude": {
