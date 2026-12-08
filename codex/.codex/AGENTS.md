@@ -54,3 +54,19 @@ cross-check:
 
 A `\uXXXX` in a tool input is decoded before the shell sees it, even in a
 quoted heredoc; when the literal must survive, build it in code (`chr(92) + "u..."`).
+
+## 6. Record Where It Travels
+
+**Memory stays on this machine; keep what's worth keeping where it travels.**
+
+When something is worth remembering beyond this session:
+- About the repo (a convention, a gotcha, a workflow decision): the instruction
+  file the repo already uses (CLAUDE.md for Claude, AGENTS.md for Codex) or a doc
+  it links to; human-facing facts go in README/docs. Ask first in a repo you
+  don't own (work, org, third-party).
+- A preference that spans projects: propose it for the global instructions. Once
+  agreed, edit the real files in the dotfiles repo (`realpath ~/.codex/AGENTS.md`
+  finds it) after reading its CLAUDE.md.
+- Agent memory only for what is private (people, employers, private projects,
+  accounts) or tied to this one machine (local paths, installs, machine state).
+  The dotfiles repo and many project repos are public.

@@ -6,9 +6,9 @@ Dotfiles repo, GNU Stow managed. Human docs: see README.md.
 
 - `~/.claude/CLAUDE.md` is a **symlink** into this repo. Edit the real
   target `claude/.claude/CLAUDE.md`, never the `$HOME` path (write fails).
-- `codex/.codex/AGENTS.md` holds the **shared** global guidelines (§1–5);
+- `codex/.codex/AGENTS.md` holds the **shared** global guidelines (§1–6);
   `claude/.claude/CLAUDE.md` imports it (`@~/.codex/AGENTS.md`) and adds only
-  Claude-only §6 "Delegate What Pays". Edit shared rules in AGENTS.md. Keep §6
+  Claude-only §7 "Delegate What Pays". Edit shared rules in AGENTS.md. Keep §7
   out of AGENTS.md: Codex reads it as the explicit request its defaults require
   before spawning sub-agents.
 - Stow-managed: edit files inside the repo, not the linked copies in `$HOME`.
@@ -23,3 +23,6 @@ Dotfiles repo, GNU Stow managed. Human docs: see README.md.
   from `~`, claude.ai skill sync). Read `docs/claude-code.md` before running
   `claude plugin` from `~` or committing a diff Claude Code made.
 - Don't track machine-local/secret files (`~/.zshrc.local`, auth tokens).
+- When asked to commit, commit on `main` and push; no feature branch or PR unless
+  asked (overrides the default branch-first rule). Everything stowed is live from
+  the working tree, so a checked-out branch is the live config for every session.

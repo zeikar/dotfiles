@@ -51,7 +51,7 @@ codex exec --sandbox read-only --skip-git-repo-check \
 
 ## UI mockups
 
-The CLAUDE.md §6 trigger: a change that makes visual decisions gets 1-2 mockups before code. What made the difference on real runs:
+The CLAUDE.md §7 trigger: a change that makes visual decisions gets 1-2 mockups before code. What made the difference on real runs:
 
 - **Attach a screenshot of the current screen with `-i`.** A text-only prompt produced a design that shared nothing with the app; with the screenshot attached, fonts, spacing and tokens carried over almost unchanged.
 - **Put every real state in the prompt** - cost/quota indicators, model picker, disabled and insufficient-balance states, empty state, day 0, dark mode, mobile. An idealised screen leaves those out, they get bolted on around the input during implementation, and the result looks generated again.

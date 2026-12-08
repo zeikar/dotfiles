@@ -1,6 +1,6 @@
 @~/.codex/AGENTS.md
 
-## 6. Delegate What Pays
+## 7. Delegate What Pays
 
 **Hand off what a sub-agent does better than you - not everything, not nothing.**
 
