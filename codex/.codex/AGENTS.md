@@ -40,6 +40,9 @@ what went stale.
   Bad: `find /Users/zeikar -path '*sdk/testsuite*' -name '*.go'`
 - Locate the relevant subtree first (list one level, follow the path), then search inside it.
 - If a wide search is truly unavoidable, bound it (`-maxdepth`, a known root) and say why.
+- To learn how an installed third-party app works, find its source repo (often
+  named in a bundled `app-update.yml`) and search it with `gh`; grep the local
+  bundle (`app.asar` and the like) only when there is no public source.
 
 ## 5. This Machine
 

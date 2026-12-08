@@ -23,6 +23,9 @@ Dotfiles repo, GNU Stow managed. Human docs: see README.md.
   from `~`, claude.ai skill sync). Read `docs/claude-code.md` before running
   `claude plugin` from `~` or committing a diff Claude Code made.
 - Don't track machine-local/secret files (`~/.zshrc.local`, auth tokens).
+- Keep §7's review and UI-mockup bullets default-on; the user tightened them
+  after under-review in real sessions and reverted an earlier softening. Propose
+  weakening only with observed over-spawning, not from docs alone.
 - When asked to commit, commit on `main` and push; no feature branch or PR unless
   asked (overrides the default branch-first rule). Everything stowed is live from
   the working tree, so a checked-out branch is the live config for every session.
