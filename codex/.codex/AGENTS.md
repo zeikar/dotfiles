@@ -40,9 +40,6 @@ what went stale.
   Bad: `find /Users/zeikar -path '*sdk/testsuite*' -name '*.go'`
 - Locate the relevant subtree first (list one level, follow the path), then search inside it.
 - If a wide search is truly unavoidable, bound it (`-maxdepth`, a known root) and say why.
-- To learn how an installed third-party app works, find its source repo (often
-  named in a bundled `app-update.yml`) and search it with `gh`; grep the local
-  bundle (`app.asar` and the like) only when there is no public source.
 
 ## 5. This Machine
 
@@ -60,16 +57,13 @@ quoted heredoc; when the literal must survive, build it in code (`chr(92) + "u..
 
 ## 6. Record Where It Travels
 
-**Memory stays on this machine; keep what's worth keeping where it travels.**
+**Memory is machine-local; save what lasts where it travels.**
 
-When something is worth remembering beyond this session:
-- About the repo (a convention, a gotcha, a workflow decision): the instruction
-  file the repo already uses (CLAUDE.md for Claude, AGENTS.md for Codex) or a doc
-  it links to; human-facing facts go in README/docs. Ask first in a repo you
+- Repo facts (conventions, gotchas, decisions) → the repo's instruction file or
+  a doc it links to; human-facing ones → README/docs. Ask first in repos you
   don't own (work, org, third-party).
-- A preference that spans projects: propose it for the global instructions. Once
-  agreed, edit the real files in the dotfiles repo (`realpath ~/.codex/AGENTS.md`
-  finds it) after reading its CLAUDE.md.
-- Agent memory only for what is private (people, employers, private projects,
-  accounts) or tied to this one machine (local paths, installs, machine state).
-  The dotfiles repo and many project repos are public.
+- Cross-project preferences → propose them; once agreed, edit the global
+  instructions in the dotfiles repo (`realpath ~/.codex/AGENTS.md`; read its
+  CLAUDE.md first).
+- Memory only for private notes (people, employers, private projects, accounts)
+  or machine-local ones; dotfiles and many repos are public.
