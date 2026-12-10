@@ -111,7 +111,8 @@ dotfiles/
 ├── default-apps.swift # default app per file extension, run by macos-defaults.sh
 ├── docs/
 │   ├── assets/        # social-preview.jpg, rendered from src/hero.html by src/render.sh
-│   └── claude-code.md # what Claude Code writes into this repo, and what to do with it
+│   ├── claude-code.md # what Claude Code writes into this repo, and what to do with it
+│   └── memory-audit.md # how to move a project's auto-memory into its repo (verdicts, checks)
 ├── git/
 │   └── .gitconfig
 ├── install.sh
