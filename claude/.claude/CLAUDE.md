@@ -17,7 +17,7 @@ Hand off:
   once, in the main session.
 - UI design: when the change makes visual decisions - a new screen or section,
   or reshaping an existing one's layout, hierarchy, or color - generate 1-2
-  mockups with codex-image first, then build with frontend-design using them as
+  mockups with image-gen first, then build with frontend-design using them as
   reference, not spec; when you recommend departing from a mockup, say so and
   why. Skip when only adjusting within a decided look (spacing, a label,
   reusing a component).

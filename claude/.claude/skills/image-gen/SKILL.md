@@ -1,24 +1,24 @@
 ---
-name: codex-image
-description: "Generate images via Codex CLI's built-in `image_generation` tool (`codex exec`), single or many in parallel. Use when the user wants images from codex, or batch/parallel image generation."
+name: image-gen
+description: "Generate images via Codex CLI's built-in `image_generation` tool (`codex exec`), or via Gemini through the Antigravity CLI (`agy`), single or many in parallel. Use when the user wants images from codex, Gemini or agy, or batch/parallel image generation."
 ---
 
-# Codex Image Generation
+# Image Generation
 
-Drive Codex CLI's built-in `image_generation` tool non-interactively with `codex exec`. The point of this skill is throughput: each `codex exec` is an isolated session, so running several in the background gives near-true parallelism without touching an API key.
+Two engines behind one interface: Codex CLI's built-in `image_generation` tool through `codex exec` (the default), and Gemini through the Antigravity CLI (`agy`). The point of this skill is throughput: each call is an isolated session, so running several in the background gives near-true parallelism without touching an API key.
 
 ## Generate an image — `scripts/codex_imagegen.sh`
 
 Use the wrapper. It carries every flag below, so a hand-written `codex exec` is only for what it cannot do.
 
 ```bash
-~/.claude/skills/codex-image/scripts/codex_imagegen.sh -o <out.png> "<prompt>"
+~/.claude/skills/image-gen/scripts/codex_imagegen.sh -o <out.png> "<prompt>"
 
 # refs + prompt from a file
-~/.claude/skills/codex-image/scripts/codex_imagegen.sh -o <out.png> -i current-screen.png -i logo.png -f prompt.txt
+~/.claude/skills/image-gen/scripts/codex_imagegen.sh -o <out.png> -i current-screen.png -i logo.png -f prompt.txt
 
 # long prompt via heredoc
-~/.claude/skills/codex-image/scripts/codex_imagegen.sh -o <out.png> -i current-screen.png -f - <<'EOF'
+~/.claude/skills/image-gen/scripts/codex_imagegen.sh -o <out.png> -i current-screen.png -f - <<'EOF'
 ...
 EOF
 ```
@@ -49,6 +49,20 @@ codex exec --sandbox read-only --skip-git-repo-check \
 - **"Use the tool exactly once", and keep the first file**: a model that calls the tool a second time to "hand over" its picture draws a different picture from a throwaway prompt. The instruction forbids the second call. If one still happens, the wrapper keeps the first picture and prints `[note] codex generated N images`.
 - **`timeout -f 600`**: a stuck session would otherwise block the caller, and a batch slot, indefinitely. Without `-f`, BSD `timeout` moves codex into its own process group, so stopping the caller would leave codex running and spending quota.
 
+## Gemini instead — `scripts/agy_imagegen.sh`
+
+Same flags and output as `codex_imagegen.sh`, drawn by the `image-generator` subagent of the Antigravity CLI (`agy`, Gemini). Use it for a second take on a picture that matters: send one prompt to both and keep the better one. Its image quota is small (see Cost), so codex stays the default and the workhorse. For several, `IMAGE_ENGINE=agy` on the batch helper runs them one at a time, so the first result shows before the quota is spent.
+
+```bash
+~/.claude/skills/image-gen/scripts/agy_imagegen.sh -o <out.png> [-i ref.png]... -f prompt.txt
+```
+
+- It runs `agy -p --sandbox --dangerously-skip-permissions` in an empty temp dir holding only copies of the references. Headless mode cannot prompt for the subagent's permission and denies it, so auto-approve is required. The temp dir sets agy's workspace but does not confine it: auto-approve covers reads and shell commands anywhere, and `--sandbox` only restricts the terminal. Pass only prompts and references you trust; text inside a screenshot of someone else's page reaches a model that can run commands.
+- The generator saves every picture under `~/.gemini/antigravity-cli/brain/<conversation id>/`; the wrapper reads the id from agy's JSON reply, keeps the first picture (`[note]` when there were more: the subagent has made an edit call when only the top-level agent was told "once"), and converts the JPEG when `-o` ends in `.png`.
+- agy needs one interactive sign-in first (`agy`, then verify the Google account). Until then every job fails with `agy account not verified`.
+- 1024×1024 unless the prompt names an aspect ratio (a 3:4 request came back 864×1152). Under a minute to a minute and a half each; two at once ran fine.
+- The prompt rules below apply unchanged: say what each reference is for, list what must not appear, and read the result as a loose reference.
+
 ## UI mockups
 
 The CLAUDE.md §7 trigger: a change that makes visual decisions gets 1-2 mockups before code. What made the difference on real runs:
@@ -67,7 +81,7 @@ Run one wrapper call per image as **separate backgrounded Bash tool calls in the
 The practical ceiling is about 5 at once. Beyond that, the plan's request limits queue the extra jobs, per-job latency climbs, and wall-clock time stops improving. For more than 5, use the batch helper. It runs the wrapper in sequential batches of 5:
 
 ```bash
-~/.claude/skills/codex-image/scripts/codex_imagegen_batch.sh [-i current-screen.png]... <work_dir> \
+~/.claude/skills/image-gen/scripts/imagegen_batch.sh [-i current-screen.png]... <work_dir> \
   "a red apple on white::apple.png" \
   "a blue ceramic mug::mug.png"
 ```
@@ -82,13 +96,14 @@ The practical ceiling is about 5 at once. Beyond that, the plan's request limits
 file <out.png>     # "PNG image data", not empty
 ```
 
-A zero exit means the file was copied out of codex's session directory. Open the image before using it: look for hallucinated content, not missing files. Retry only the jobs that failed.
+A zero exit means the file was copied out of the engine's own output directory. Open the image before using it: look for hallucinated content, not missing files. Retry only the jobs that failed.
 
 ## Cost and plan notes
 
 - Each call is a full independent codex session: token use scales with N, and the ChatGPT plan's message/rate limit is consumed per job.
 - **You cannot check remaining quota before a run.** `codex login status` reports authentication only — byte-identical output before and after the limit is hit. Quota shows up only when a job is refused: `codex exec` exits non-zero and its log carries `You've hit your usage limit` plus a reset time. On a heavy run, fire ONE job and read it before firing the rest.
 - Sessions persist under `~/.codex/sessions/`.
+- **agy's image quota is weekly and small:** on 2026-12-10 it ran out after six pictures, with a reset seven days out. `agy usage` shows the model's weekly limit, not the image quota; a refused job fails with `agy image quota used up` and the reset time. Each run also leaves a conversation folder and a 0.5–1 MB JPEG under `~/.gemini/antigravity-cli/brain/`.
 
 ## Anti-patterns
 
@@ -103,6 +118,9 @@ A zero exit means the file was copied out of codex's session directory. Open the
 | Symptom | Likely cause / action |
 |---|---|
 | `[error] codex usage limit hit` | Plan quota is used up. The message includes the reset time; stop firing jobs |
+| `[error] agy image quota used up` | agy's weekly image quota is spent; the message has the reset time. Use codex meanwhile |
+| `[error] agy account not verified` | Run `agy` once interactively and sign in |
+| `[error] agy timed out after 600s` / `no image generated (agy rc=…)` | Read the `[log]` file (agy's JSON reply says why), then retry that job |
 | `[error] codex timed out after 600s` | The session stalled. Read the `[log]` file, then retry that job |
 | `[error] no image generated` | The tool call failed or was skipped. Read the `[log]` file, then retry that job |
 | Hand-written job never finishes, log ends at `Reading additional input from stdin...` | stdin was left open. Kill it and use the wrapper, or add `< /dev/null` |

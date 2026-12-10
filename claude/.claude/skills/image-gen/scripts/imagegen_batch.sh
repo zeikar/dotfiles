@@ -1,27 +1,34 @@
 #!/usr/bin/env bash
-# codex_imagegen_batch.sh
+# imagegen_batch.sh
 #
 # Approach inspired by https://github.com/revfactory/skills (codex-image);
 # independently reimplemented.
 #
-# Generate N images by running codex_imagegen.sh up to MAX_PARALLEL at a time,
-# in sequential batches once that many are in flight.
+# Generate N images by running codex_imagegen.sh (or agy_imagegen.sh) up to
+# MAX_PARALLEL at a time, in sequential batches once that many are in flight.
 #
 # Usage:
-#   codex_imagegen_batch.sh [-i <ref>]... <work_dir> "<prompt>::<out.png>" [...]
+#   imagegen_batch.sh [-i <ref>]... <work_dir> "<prompt>::<out.png>" [...]
 #
 #   -i  reference image attached to EVERY job (repeatable) — the A/B mockup
 #       case, where each variant starts from the same current-screen screenshot
 #
 # Outputs land in <work_dir>/. CODEX_IMAGE_MODEL is passed through.
+# IMAGE_ENGINE=agy draws with agy_imagegen.sh (Gemini) instead of codex.
 
 set -u -o pipefail
 
-readonly MAX_PARALLEL=5
-readonly GEN="$(cd "$(dirname "$0")" && pwd)/codex_imagegen.sh"
+case "${IMAGE_ENGINE:-codex}" in
+  codex) readonly MAX_PARALLEL=5 ;;
+  # One at a time: agy's image quota is a handful a week, so a parallel batch
+  # could spend it all before the first result is seen.
+  agy) readonly MAX_PARALLEL=1 ;;
+  *) echo "[error] IMAGE_ENGINE must be codex or agy, not: $IMAGE_ENGINE" >&2; exit 2 ;;
+esac
+readonly GEN="$(cd "$(dirname "$0")" && pwd)/${IMAGE_ENGINE:-codex}_imagegen.sh"
 
 die() { echo "[error] $*" >&2; exit 1; }
-usage() { sed -n '10,16p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+usage() { sed -n '10,17p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 
 refs=()
 while getopts "i:h" opt; do
