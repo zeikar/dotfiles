@@ -106,6 +106,9 @@ if [ -z "$img" ] || [ ! -s "$img" ]; then
   grep -q "not eligible" "$log" && die "agy account not verified — run 'agy' once interactively and sign in"
   quota=$(grep -o 'image generation quota exceeded[^`"]*' "$log" | head -1)
   [ -z "$quota" ] || die "agy image quota used up — $quota"
+  # A server-side failure (HTTP 500 has come in streaks) says so in the reply.
+  err=$(grep -o 'transport error ([A-Za-z]*, HTTP [0-9]*)' "$log" | head -1)
+  [ -z "$err" ] || die "agy image call failed: $err — retry later; see $log"
   die "no image generated (agy rc=$rc) — see $log"
 fi
 

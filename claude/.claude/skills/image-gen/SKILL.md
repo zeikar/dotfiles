@@ -120,6 +120,7 @@ A zero exit means the file was copied out of the engine's own output directory. 
 | `[error] codex usage limit hit` | Plan quota is used up. The message includes the reset time; stop firing jobs |
 | `[error] agy image quota used up` | agy's weekly image quota is spent; the message has the reset time. Use codex meanwhile |
 | `[error] agy account not verified` | Run `agy` once interactively and sign in |
+| `[error] agy image call failed: transport error (Internal, HTTP 500)` | Google's side. It came in a streak on 2026-12-10, simple prompts included; use codex and try agy later |
 | `[error] agy timed out after 600s` / `no image generated (agy rc=…)` | Read the `[log]` file (agy's JSON reply says why), then retry that job |
 | `[error] codex timed out after 600s` | The session stalled. Read the `[log]` file, then retry that job |
 | `[error] no image generated` | The tool call failed or was skipped. Read the `[log]` file, then retry that job |
