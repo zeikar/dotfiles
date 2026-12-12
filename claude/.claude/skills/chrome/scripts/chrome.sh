@@ -4,13 +4,15 @@ set -u
 
 usage() {
   cat >&2 <<'EOF'
-usage: chrome.sh tabs                          list tabs: <tab id> TAB <url> TAB <title>
-       chrome.sh open <url>                    new tab in the front normal window, wait for load, print its id
+usage: chrome.sh tabs                          list tabs: <tab id> TAB <window id> TAB <url> TAB <title>
+       chrome.sh open [-w <window id>] <url>   new tab in that window (default: the front normal
+                                               window), wait for load, print its id
        chrome.sh go -t <id> <url>              navigate a tab, wait for load, print the final URL
        chrome.sh js [-t <tab>] [<file> | -]    run JS from a file or stdin (default), print its value
        chrome.sh close -t <id>
-<id> is a tab id from `open` or `tabs`. For js, <tab> may also be a URL substring
-(first match); without -t, js uses the active tab of the front window.
+<id> is a tab id from `open` or `tabs`; <window id> is column 2 of `tabs`.
+For js, <tab> may also be a URL substring (first match); without -t, js uses
+the active tab of the front window.
 EOF
   exit 2
 }
@@ -30,7 +32,13 @@ cmd=$1; shift
 tab="" arg=""
 case $cmd in
   tabs) (( $# == 0 )) || usage ;;
-  open) (( $# == 1 )) || usage; arg=$1 ;;
+  open)
+    # Windows can be different Chrome profiles with different logins.
+    if [[ ${1:-} == -w ]]; then
+      [[ ${2:-} == <-> ]] || usage
+      tab=$2; shift 2
+    fi
+    (( $# == 1 )) || usage; arg=$1 ;;
   go|js|close)
     if [[ ${1:-} == -t ]]; then
       (( $# >= 2 )) || usage
@@ -95,21 +103,29 @@ function run(argv) {
   switch (cmd) {
     case "tabs": {
       const ids = app.windows.tabs.id(), urls = app.windows.tabs.url(), titles = app.windows.tabs.title();
+      const wids = app.windows.id();
       const out = [];
       for (let i = 0; i < ids.length; i++)
-        for (let j = 0; j < ids[i].length; j++) out.push([ids[i][j], urls[i][j], titles[i][j]].join("\t"));
+        for (let j = 0; j < ids[i].length; j++) out.push([ids[i][j], wids[i], urls[i][j], titles[i][j]].join("\t"));
       return out.join("\n");
     }
     case "open": {
-      // An incognito window has none of the user's logins.
-      const i = app.windows.mode().indexOf("normal");
-      let t;
-      if (i < 0) {
-        const w = app.Window().make();
-        t = w.tabs.byId(w.activeTab.id());
-        t.url = arg;
+      let w, t;
+      if (sel) {
+        if (!app.windows.id().map(String).includes(sel)) throw new Error("no window with id " + sel);
+        w = app.windows.byId(sel); // Chrome window ids are strings; tab ids are numbers
       } else {
-        const w = app.windows.byId(app.windows[i].id());
+        // An incognito window has none of the user's logins.
+        const i = app.windows.mode().indexOf("normal");
+        if (i < 0) {
+          const nw = app.Window().make();
+          t = nw.tabs.byId(nw.activeTab.id());
+          t.url = arg;
+        } else {
+          w = app.windows.byId(app.windows[i].id());
+        }
+      }
+      if (!t) {
         w.tabs.push(app.Tab({ url: arg }));
         t = w.tabs.byId(w.tabs[w.tabs.length - 1].id());
       }
