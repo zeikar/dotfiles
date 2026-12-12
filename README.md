@@ -104,6 +104,7 @@ dotfiles/
 │           ├── chrome/               # drives the user's logged-in Chrome via AppleScript (scripts/chrome.sh)
 │           ├── image-gen/            # image generation via codex or agy (Gemini), single/batch/parallel
 │           ├── korean-polish/        # writes and polishes Korean the user posts so it reads human (rules.md; projects add their own)
+│           ├── shortcuts/            # reads, tidies and builds Apple Shortcuts (scripts/shortcuts.py)
 │           └── visual-review/        # Playwright MCP rendering critique (reads per-repo visual-review-app companion)
 ├── codex/
 │   └── .codex/
