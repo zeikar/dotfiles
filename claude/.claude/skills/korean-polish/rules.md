@@ -77,9 +77,6 @@ a person. Sounding human comes from cutting, not from decoration.
   only set phrases (감사합니다, 확인했습니다). Don't even them out to 해요체
   or flag the mix as machine-written: a reply all in 해요체 reads like a
   blog post.
-- **Join, don't stack.** Link a statement to what follows with -고 or
-  -는데요, as the user does; a reply of short full-stopped sentences reads
-  generated. A work reply's first thanks takes "!" (확인 감사합니다!).
 - **No apology nobody asked for.** Cut self-blame like "제 앞 글이
   모호했습니다"; correcting the record is enough.
 - **Build on other repliers.** Credit what another reply got right ("윗

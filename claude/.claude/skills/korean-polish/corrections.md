@@ -50,11 +50,12 @@ when changing a rule (the skill's step 6), not when applying the rules.
   같습니다" over a fresh-eyes rewrite to "정리해 줬어요", "에러가 나요",
   "좋겠어요"; an all-해요체 reply reads to them like a blog post.
 
-- **Join, don't stack.** In a work reply, the user changed "반영해서 모두
+- **(no rule yet: joining sentences, "!" after thanks)** In a work reply, the user changed "반영해서 모두
   마쳤습니다. 검토 대상에 넣어 주세요." to "반영해서 모두 완료되었고 검토
   대상에 추가 부탁드립니다." and "크게 줄어듭니다. 그동안 …" to "크게
   줄어드는데요, 그동안 …"; "확인 감사합니다." became "확인 감사합니다!".
-  They still felt it read a little AI-made.
+  They still felt it read a little AI-made, but called these one-offs: make a
+  rule only if they recur.
 - **No apology nobody asked for.** The user cut "제 앞 글이
   모호했습니다." from a reply correcting a misunderstanding.
 - **Only the numbers the point stands on.** The user cut "(12-10)" after
