@@ -34,6 +34,8 @@ when changing a rule (the skill's step 6), not when applying the rules.
   주면 고맙겠다" like 반말; it became "버그 제보는 이슈로 받고 있다".
 - **Name the thing people know.** The user added "(사리, 조금)" after
   "밀물, 썰물".
+- **Ask, don't instruct.** In a work reply, the user changed "검토 대상에
+  넣어 주세요" to "검토 대상에 추가 부탁드립니다".
 - **Ask the question itself.** In a work message, the user changed "더
   필요한 값이 있으면 알려 주세요" to "더 필요한 값이 있을까요?" and "전부
   받으시는 편이 낫다면 말씀해 주세요" to "전부 받으시는 편이 나을까요?".
@@ -47,6 +49,16 @@ when changing a rule (the skill's step 6), not when applying the rules.
   GitHub reply, they kept "정리해 줬습니다", "에러가 납니다", "덜 헷갈릴 것
   같습니다" over a fresh-eyes rewrite to "정리해 줬어요", "에러가 나요",
   "좋겠어요"; an all-해요체 reply reads to them like a blog post.
+
+- **Join, don't stack.** In a work reply, the user changed "반영해서 모두
+  마쳤습니다. 검토 대상에 넣어 주세요." to "반영해서 모두 완료되었고 검토
+  대상에 추가 부탁드립니다." and "크게 줄어듭니다. 그동안 …" to "크게
+  줄어드는데요, 그동안 …"; "확인 감사합니다." became "확인 감사합니다!".
+  They still felt it read a little AI-made.
+- **No apology nobody asked for.** The user cut "제 앞 글이
+  모호했습니다." from a reply correcting a misunderstanding.
+- **Only the numbers the point stands on.** The user cut "(12-10)" after
+  "오늘".
 
 ## The skill's steps
 

@@ -60,8 +60,9 @@ a person. Sounding human comes from cutting, not from decoration.
   the mechanism alone. In a pasted draft, suggest it rather than adding it.
 - **No requests to the reader in -다 prose.** In a 해라체 post, "알려 주면
   고맙겠다" reads as 반말; state it instead: "버그 제보는 이슈로 받고 있다".
-- **Ask the question itself.** In a message, "더 필요한 값이 있으면 알려
-  주세요" → "더 필요한 값이 있을까요?".
+- **Ask, don't instruct.** In a message, end a request as a question or
+  "~부탁드립니다", not "~해 주세요": "더 필요한 값이 있으면 알려 주세요" →
+  "더 필요한 값이 있을까요?".
 - **Not too tidy.** Paragraphs that all run claim then reason, each opened
   by 그런데, 그래서, 대신; bold labels; colon headings; lists of three. Loosen
   the one that stands out instead of rewriting for rhythm.
@@ -76,5 +77,10 @@ a person. Sounding human comes from cutting, not from decoration.
   only set phrases (감사합니다, 확인했습니다). Don't even them out to 해요체
   or flag the mix as machine-written: a reply all in 해요체 reads like a
   blog post.
+- **Join, don't stack.** Link a statement to what follows with -고 or
+  -는데요, as the user does; a reply of short full-stopped sentences reads
+  generated. A work reply's first thanks takes "!" (확인 감사합니다!).
+- **No apology nobody asked for.** Cut self-blame like "제 앞 글이
+  모호했습니다"; correcting the record is enough.
 - **Build on other repliers.** Credit what another reply got right ("윗
   답글 말씀처럼") and add to it, instead of correcting them bluntly.
