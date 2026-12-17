@@ -56,6 +56,14 @@ when changing a rule (the skill's step 6), not when applying the rules.
   줄어드는데요, 그동안 …"; "확인 감사합니다." became "확인 감사합니다!".
   They still felt it read a little AI-made, but called these one-offs: make a
   rule only if they recur.
+- **(no rule yet: opening a DM to another team)** The user opened a work
+  DM with a greeting and one line on why they're writing ("안녕하세요 ○○.
+  ~ 중이신거 같은데 질문이 있어 메시지 드립니다."), closed it with
+  "감사합니다", and turned "봐 주시면 좋겠습니다" into "봐 주시면 좋을거
+  같습니다". Make a rule only if it recurs.
+- **Only the numbers the point stands on.** In the same DM, the user cut a
+  sentence giving their own deadline and the date they needed the work by;
+  the ask stood without it.
 - **No apology nobody asked for.** The user cut "제 앞 글이
   모호했습니다." from a reply correcting a misunderstanding.
 - **Only the numbers the point stands on.** The user cut "(12-10)" after
