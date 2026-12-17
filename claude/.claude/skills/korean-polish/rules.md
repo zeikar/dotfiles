@@ -60,7 +60,7 @@ a person. Sounding human comes from cutting, not from decoration.
   the mechanism alone. In a pasted draft, suggest it rather than adding it.
 - **No requests to the reader in -다 prose.** In a 해라체 post, "알려 주면
   고맙겠다" reads as 반말; state it instead: "버그 제보는 이슈로 받고 있다".
-- **Ask, don't instruct.** In a message, end a request as a question or
+- **Ask, don't instruct.** In a work message, end a request as a question or
   "~부탁드립니다", not "~해 주세요": "더 필요한 값이 있으면 알려 주세요" →
   "더 필요한 값이 있을까요?".
 - **Not too tidy.** Paragraphs that all run claim then reason, each opened
