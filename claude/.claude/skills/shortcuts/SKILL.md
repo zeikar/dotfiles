@@ -38,7 +38,19 @@ A name argument can also be an id from `list`. Quote names exactly: trailing spa
 
 ## Building
 
-Take action ids and parameters from a shortcut that already uses them (`show --raw`); don't guess. For Apple's own Shortcuts actions, the parameters are in `/System/Applications/Shortcuts.app/Contents/Resources/Metadata.appintents/extract.actionsdata` (JSON). `build` refuses references to steps or variables that don't exist, but it can't tell whether an action id or parameter is right.
+Take action ids and parameters from a shortcut that already uses them (`show --raw`). For anything else, look it up in [viticci/shortcuts-playground-plugin](https://github.com/viticci/shortcuts-playground-plugin) (MIT), cloned outside this repo; don't guess:
+
+```bash
+C=~/.cache/shortcuts-playground
+[ -d $C ] || git clone -q --depth 1 https://github.com/viticci/shortcuts-playground-plugin $C   # git -C $C pull to update
+R=$C/claude/skills/shortcuts-playground
+python3 -c 'import json,sys; [print(k, "|", t["displayName"], "|", [(p["key"], p.get("typePythonName")) for p in t["parameters"]]) for k,t in json.load(open(sys.argv[1]))["tools"].items() if sys.argv[2].lower() in (k+" "+t["displayName"]).lower()]' \
+  $R/data/toolkit-v78-first-party-parameter-keys.json weather    # Apple actions matching a word, with their parameters
+```
+
+In `$R`: `FILTERS.md` (Find actions, operator codes), `CONTROL_FLOW.md` (If, Repeat, Menu), `VARIABLES.md` and `PARAMETER_TYPES.md` (how values are written), `ACTIONS.md`, `THIRD_PARTY_ACTIONS.md`. Grep them; they are large. Use them as reference only: the plugin isn't installed, so ignore its own build, sign and output-folder steps. Its examples are XML, while `build` takes the same structure as JSON.
+
+`build` refuses references to steps or variables that don't exist, but it can't tell whether an action id or parameter is right.
 
 - Give a step a `UUID` (uppercase) and refer to its output with
   `{"Value": {"OutputUUID": "<UUID>", "OutputName": "Text", "Type": "ActionOutput"}, "WFSerializationType": "WFTextTokenAttachment"}`.
