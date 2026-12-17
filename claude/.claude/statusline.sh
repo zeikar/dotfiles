@@ -233,8 +233,13 @@ CX_CACHE="${TMPDIR:-/tmp}/cc-statusline-codex"
 CX_TTL=120
 
 # Prints "5h% 5h_reset 7d% 7d_reset reset_credits", or nothing. Fields are
-# 0x1f-separated for the same reason as the jq pass at the top: `primary`
-# can be null, and a tab IFS would shift the 7d numbers into the 5h slots.
+# 0x1f-separated for the same reason as the jq pass at the top: a window can
+# be absent, and a tab IFS would shift the 7d numbers into the 5h slots.
+# Windows are matched by length, not slot: Pro has no 5h limit, so its 7d
+# window arrives as `primary` with `secondary` null. The length is optional
+# in the schema; without it, fall back to the slot (primary 5h, secondary
+# 7d). A 5h slot missing while another window is present means no 5h limit,
+# so it prints "inf".
 codex_fetch() {
   local out; out=$(mktemp) || return
   # app-server exits on stdin EOF, so hold stdin open until the reply lands.
@@ -251,9 +256,13 @@ codex_fetch() {
       codex -c approval_policy=never -s read-only -a never app-server >"$out" 2>/dev/null
   jq -r 'select(.id == 1 and .result != null) | .result
     | (.rateLimitsByLimitId.codex // .rateLimits) as $l
-    | select($l.primary != null or $l.secondary != null)
-    | [ ($l.primary.usedPercent // ""),   ($l.primary.resetsAt // ""),
-        ($l.secondary.usedPercent // ""), ($l.secondary.resetsAt // ""),
+    | ([ ($l.primary   | select(. != null) | .windowDurationMins //= 300),
+         ($l.secondary | select(. != null) | .windowDurationMins //= 10080) ]) as $w
+    | select($w | length > 0)
+    | ($w | map(select(.windowDurationMins < 1440)) | first) as $s
+    | ($w | map(select(.windowDurationMins >= 1440)) | first) as $g
+    | [ (if $s then ($s.usedPercent // "") else "inf" end), ($s.resetsAt // ""),
+        ($g.usedPercent // ""), ($g.resetsAt // ""),
         (.rateLimitResetCredits.availableCount // 0) ]
     | map(tostring) | join("")' "$out" 2>/dev/null
   rm -f "$out"
@@ -281,12 +290,9 @@ line3=""
 if [ -s "$CX_CACHE" ]; then
   IFS=$'\037' read -r CXAT CX5 CX5RESET CX7 CX7RESET CXCREDITS < "$CX_CACHE"
   line3=$(rate_row codex "$CX5" "$CX5RESET" "$CX7" "$CX7RESET")
-  # Free resets only matter once a window is near its limit (the red zone).
-  near=0
-  for v in "$CX5" "$CX7"; do
-    [ -n "$v" ] && [ "$(printf '%.0f' "$v")" -ge 80 ] && near=1
-  done
-  [ "$near" = 1 ] && [ "${CXCREDITS:-0}" -gt 0 ] && line3+="${GAP}${YELLOW}↺${CXCREDITS}${R}"
+  # Free resets, always shown: they expire, so hiding them until a window
+  # nears its limit lets one lapse unnoticed.
+  [ "${CXCREDITS:-0}" -gt 0 ] && line3+="${GAP}${YELLOW}↺${CXCREDITS}${R}"
   # Fetches keep failing (offline, signed out): say how old these numbers are.
   [ $((now - CXAT)) -gt 600 ] && line3+="  ${DIM}$(fmt_dur $((now - CXAT))) ago${R}"
 fi
