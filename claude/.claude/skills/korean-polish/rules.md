@@ -63,6 +63,8 @@ a person. Sounding human comes from cutting, not from decoration.
 - **Ask, don't instruct.** In a work message, end a request as a question or
   "~부탁드립니다", not "~해 주세요": "더 필요한 값이 있으면 알려 주세요" →
   "더 필요한 값이 있을까요?".
+- **Notices in their set phrase.** A warning label reads like one, not a
+  sentence: "7.3 버전까지의 스포일러가 있다" → "7.3 버전 스포일러 주의".
 - **Not too tidy.** Paragraphs that all run claim then reason, each opened
   by 그런데, 그래서, 대신; bold labels; colon headings; lists of three. Loosen
   the one that stands out instead of rewriting for rhythm.

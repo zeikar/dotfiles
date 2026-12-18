@@ -8,6 +8,9 @@ when changing a rule (the skill's step 6), not when applying the rules.
 
 - **번역투.** The user changed "0과 1로만 쓰이는 수", an English passive
   ("written with only 0s and 1s"), to "0과 1로만 이루어진 수".
+  A blog title "원신 세계관을 머신러닝으로 읽기" (English "Reading X as Y")
+  read awkward to them; after "원신 세계관과 머신러닝" read as ML inside the
+  game, it became "머신러닝으로 본 원신 세계관" ("~로 본 X").
 - **The user's length.** On leetcode notes, Claude's drafts averaged 11.6
   sentences and the user's own 5.9. A 4,141-character blog post read long
   to the user though it sat mid-range for their blog; they approved
@@ -41,6 +44,9 @@ when changing a rule (the skill's step 6), not when applying the rules.
   받으시는 편이 낫다면 말씀해 주세요" to "전부 받으시는 편이 나을까요?". In
   a work reply, they changed "검토 대상에 넣어 주세요" to "검토 대상에 추가
   부탁드립니다".
+- **Notices in their set phrase.** In a blog post's description, the user
+  found "7.3 버전까지의 스포일러가 있다." awkward and changed it to "7.3버전까지
+  스포일러 주의", then dropped 까지 too: "7.3버전 스포일러 주의".
 - **(no rule yet: opening a DM to another team)** The user opened a work
   DM with a greeting and one line on why they're writing ("안녕하세요 ○○.
   ~ 중이신거 같은데 질문이 있어 메시지 드립니다."), closed it with
