@@ -19,6 +19,10 @@ Dotfiles repo, GNU Stow managed. Human docs: see README.md.
   lands inside this repo as an untracked file; review it, then commit or delete.
   (Shape depends on the target: Stow folds per-subdir instead when the `$HOME`
   dir already exists as a real dir.)
+- `.claude-plugin/marketplace.json` publishes skills and agents as plugins (README
+  lists them). Adding, renaming or removing one: update its entry there and the
+  README table. In SKILL.md, reference bundled files as `${CLAUDE_SKILL_DIR}/...`,
+  never `~/.claude/skills/...`, which doesn't exist for plugin installs.
 - Claude Code itself also writes into this repo (`/model`, `claude plugin` run
   from `~`, claude.ai skill sync). Read `docs/claude-code.md` before running
   `claude plugin` from `~` or committing a diff Claude Code made.

@@ -14,7 +14,7 @@ description: "Drive the user's own logged-in Google Chrome through AppleScript: 
 - **Wrong profile.** Each window can be a different Chrome profile with different logins, and `open` defaults to the front normal window. For a site that needs a login, use the window whose tabs are already on that site (`tabs`, column 2). If none is, ask the user which window to use, or open the site in each window and read whether you're signed in. Don't guess.
 
 ```bash
-C=~/.claude/skills/chrome/scripts/chrome.sh
+C=${CLAUDE_SKILL_DIR}/scripts/chrome.sh
 $C tabs                                # <tab id> TAB <window id> TAB <url> TAB <title>
 id=$($C open "https://example.com")    # new tab, waits for load, prints its id
 wid=$($C tabs | awk -F'\t' '$3 ~ /^https:\/\/(www\.)?x\.com\// {print $2; exit}')  # empty if no window is on x.com

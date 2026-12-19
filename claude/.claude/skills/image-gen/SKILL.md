@@ -12,13 +12,13 @@ Two engines behind one interface: Codex CLI's built-in `image_generation` tool t
 Use the wrapper. It carries every flag below, so a hand-written `codex exec` is only for what it cannot do.
 
 ```bash
-~/.claude/skills/image-gen/scripts/codex_imagegen.sh -o <out.png> "<prompt>"
+${CLAUDE_SKILL_DIR}/scripts/codex_imagegen.sh -o <out.png> "<prompt>"
 
 # refs + prompt from a file
-~/.claude/skills/image-gen/scripts/codex_imagegen.sh -o <out.png> -i current-screen.png -i logo.png -f prompt.txt
+${CLAUDE_SKILL_DIR}/scripts/codex_imagegen.sh -o <out.png> -i current-screen.png -i logo.png -f prompt.txt
 
 # long prompt via heredoc
-~/.claude/skills/image-gen/scripts/codex_imagegen.sh -o <out.png> -i current-screen.png -f - <<'EOF'
+${CLAUDE_SKILL_DIR}/scripts/codex_imagegen.sh -o <out.png> -i current-screen.png -f - <<'EOF'
 ...
 EOF
 ```
@@ -54,7 +54,7 @@ codex exec --sandbox read-only --skip-git-repo-check \
 Same flags and output as `codex_imagegen.sh`, drawn by the `image-generator` subagent of the Antigravity CLI (`agy`, Gemini). Use it for a second take on a picture that matters: send one prompt to both and keep the better one. Its image quota is small (see Cost), so codex stays the default and the workhorse. For several, `IMAGE_ENGINE=agy` on the batch helper runs them one at a time, so the first result shows before the quota is spent.
 
 ```bash
-~/.claude/skills/image-gen/scripts/agy_imagegen.sh -o <out.png> [-i ref.png]... -f prompt.txt
+${CLAUDE_SKILL_DIR}/scripts/agy_imagegen.sh -o <out.png> [-i ref.png]... -f prompt.txt
 ```
 
 - It runs `agy -p --sandbox --dangerously-skip-permissions` in an empty temp dir holding only copies of the references. Headless mode cannot prompt for the subagent's permission and denies it, so auto-approve is required. The temp dir sets agy's workspace but does not confine it: auto-approve covers reads and shell commands anywhere, and `--sandbox` only restricts the terminal. Pass only prompts and references you trust; text inside a screenshot of someone else's page reaches a model that can run commands.
@@ -81,7 +81,7 @@ Run one wrapper call per image as **separate backgrounded Bash tool calls in the
 The practical ceiling is about 5 at once. Beyond that, the plan's request limits queue the extra jobs, per-job latency climbs, and wall-clock time stops improving. For more than 5, use the batch helper. It runs the wrapper in sequential batches of 5:
 
 ```bash
-~/.claude/skills/image-gen/scripts/imagegen_batch.sh [-i current-screen.png]... <work_dir> \
+${CLAUDE_SKILL_DIR}/scripts/imagegen_batch.sh [-i current-screen.png]... <work_dir> \
   "a red apple on white::apple.png" \
   "a blue ceramic mug::mug.png"
 ```

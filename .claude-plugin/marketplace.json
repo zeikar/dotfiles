@@ -1,0 +1,68 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "zeikar-dotfiles",
+  "description": "Skills and subagents from zeikar's dotfiles, installable one at a time.",
+  "owner": {
+    "name": "zeikar",
+    "url": "https://github.com/zeikar"
+  },
+  "plugins": [
+    {
+      "name": "shortcuts",
+      "description": "Read, review, tidy and build Apple Shortcuts on macOS: list them with folders and automations, decode steps, find broken references, bulk move/rename, create signed shortcuts.",
+      "source": "./claude/.claude/skills",
+      "strict": false,
+      "skills": ["./shortcuts"],
+      "category": "productivity",
+      "homepage": "https://github.com/zeikar/dotfiles"
+    },
+    {
+      "name": "image-gen",
+      "description": "Generate images through Codex CLI's built-in image tool or Gemini via the Antigravity CLI (agy), single or many in parallel.",
+      "source": "./claude/.claude/skills",
+      "strict": false,
+      "skills": ["./image-gen"],
+      "category": "productivity",
+      "homepage": "https://github.com/zeikar/dotfiles"
+    },
+    {
+      "name": "visual-review",
+      "description": "Drive the running app with the Playwright MCP browser, screenshot the affected screens, and critique the rendering like a harsh designer. Pairs with ui-critics.",
+      "source": "./claude/.claude/skills",
+      "strict": false,
+      "skills": ["./visual-review"],
+      "category": "development",
+      "homepage": "https://github.com/zeikar/dotfiles"
+    },
+    {
+      "name": "ui-critics",
+      "description": "Two UI critique subagents: aesthetic-critic judges taste and craft from screenshots a visual-review pass saved; usability-critic drives the browser through task scenarios.",
+      "source": "./claude/.claude/agents",
+      "strict": false,
+      "agents": [
+        "./aesthetic-critic.md",
+        "./usability-critic.md"
+      ],
+      "category": "development",
+      "homepage": "https://github.com/zeikar/dotfiles"
+    },
+    {
+      "name": "chrome",
+      "description": "Drive your own logged-in Google Chrome through AppleScript on macOS: list tabs, open pages, run JavaScript to read or fill web UIs that have no API.",
+      "source": "./claude/.claude/skills",
+      "strict": false,
+      "skills": ["./chrome"],
+      "category": "productivity",
+      "homepage": "https://github.com/zeikar/dotfiles"
+    },
+    {
+      "name": "korean-polish",
+      "description": "Write and polish Korean so it reads as written by a person, not translated or AI-generated. Rules are tuned to one writer's corrections.",
+      "source": "./claude/.claude/skills",
+      "strict": false,
+      "skills": ["./korean-polish"],
+      "category": "productivity",
+      "homepage": "https://github.com/zeikar/dotfiles"
+    }
+  ]
+}

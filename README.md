@@ -20,6 +20,27 @@ Machine-specific secrets stay outside the repo:
 
 - `~/.zshrc.local`
 
+## Use the skills without the dotfiles
+
+The repo is also a Claude Code plugin marketplace, so you can install single skills
+or agents without stowing anything:
+
+```text
+/plugin marketplace add zeikar/dotfiles
+/plugin install shortcuts@zeikar-dotfiles
+```
+
+| Plugin | What it is | Needs |
+|---|---|---|
+| `shortcuts` | Read, tidy and build Apple Shortcuts | macOS |
+| `image-gen` | Images through Codex CLI or Gemini (`agy`), batch and parallel | `codex` logged in, or `agy` |
+| `visual-review` | Playwright-driven critique of rendered UI | Playwright MCP |
+| `ui-critics` | `aesthetic-critic` and `usability-critic` subagents, for after `visual-review` | Playwright MCP (`usability-critic`) |
+| `chrome` | Drive your logged-in Chrome through AppleScript | macOS, Chrome's *Allow JavaScript from Apple Events* |
+| `korean-polish` | Korean that reads as written by a person; rules tuned to my own corrections | — |
+
+`new-session` stays out: it only opens sessions in my own agent app.
+
 ## Prerequisites
 
 Required:
@@ -88,6 +109,8 @@ export OPENAI_API_KEY="your_key_here"
 
 ```text
 dotfiles/
+├── .claude-plugin/
+│   └── marketplace.json  # publishes the skills and agents as installable plugins
 ├── Brewfile
 ├── CLAUDE.md          # editing notes for coding agents working on this repo
 ├── LICENSE

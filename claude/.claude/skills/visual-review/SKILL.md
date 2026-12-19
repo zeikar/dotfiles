@@ -55,7 +55,7 @@ If genuinely nothing is found, say *what was specifically inspected* — never j
 
 ## Follow-up passes — aesthetic-critic and usability-critic
 
-The pass above only answers "does it render correctly." Two personal agents (`~/.claude/agents/`) answer the other two questions — on a design-meaningful change, run BOTH **on the first pass**, not after the functional fixes — deferring aesthetic-critic once produced 16 findings in a lump that should have steered those fixes. Neither repeats the functional checklist above.
+The pass above only answers "does it render correctly." Two agents (`~/.claude/agents/`, or the `ui-critics` plugin, where they are `ui-critics:aesthetic-critic` and `ui-critics:usability-critic`; if neither is installed, skip this section) answer the other two questions — on a design-meaningful change, run BOTH **on the first pass**, not after the functional fixes — deferring aesthetic-critic once produced 16 findings in a lump that should have steered those fixes. Neither repeats the functional checklist above.
 
 **Keep the three questions apart.** All three passes stare at the same state affordances, so a finding filed under the wrong pass gets fixed twice or not at all. This pass asks whether a state is **rendered at all** (drawn, unclipped, legible, present on mobile); `aesthetic-critic` asks whether its **visual weight is right**; `usability-critic` asks whether a person can **tell what it means and act on it**.
 

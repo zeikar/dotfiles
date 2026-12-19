@@ -8,7 +8,7 @@ description: "Read, review, tidy and build the user's Apple Shortcuts on macOS: 
 `scripts/shortcuts.py` works on the Mac's Shortcuts library, which iCloud syncs with the iPhone. Use it instead of hand-writing SQL, AppleScript or plists.
 
 ```bash
-S=~/.claude/skills/shortcuts/scripts/shortcuts.py
+S=${CLAUDE_SKILL_DIR}/scripts/shortcuts.py
 $S list                           # TSV: folder, name, steps, automations, called by, id
 $S show -r "Morning"              # decoded steps, with the shortcuts it calls; `!` lines are broken references
 $S show --raw "Morning"           # the actions as JSON, the format `build` takes

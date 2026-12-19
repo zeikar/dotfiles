@@ -60,4 +60,5 @@ project wins.
    which may already have its evidence). This skill lives in the
    dotfiles repo
    (`~/Developer/Projects/dotfiles/claude/.claude/skills/korean-polish/`);
-   edit it there.
+   edit it there. If that path doesn't exist (installed as a plugin), don't
+   edit the skill: give the user the correction and the rule change instead.
