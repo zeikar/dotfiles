@@ -7,7 +7,7 @@ description: "Drive the user's own logged-in Google Chrome through AppleScript: 
 
 `scripts/chrome.sh` drives the user's real Chrome, with their logins, through Apple Events. Use it instead of hand-writing `osascript`. Each of these has gone wrong in past sessions, and the script handles them:
 
-- **Wrong Chrome.** With the Playwright browser open, `tell application "Google Chrome"` can address that logged-out instance. The script picks the user's Chrome by PID and skips any instance launched with `--user-data-dir`. `CHROME_PID=<pid>` overrides this.
+- **Wrong Chrome.** With the Playwright browser open, `tell application "Google Chrome"` and even JXA's `Application(pid)` can address that logged-out instance, which usually reports no windows. The script picks the user's Chrome by PID and skips any instance launched with `--user-data-dir`. `CHROME_PID=<pid>` overrides this.
 - **Quoting.** JS is read from stdin or a file, so it needs no escaping.
 - **Silent failures.** Chrome reports a thrown exception as an empty result and a Promise as `{}`. The script exits 1 with `page JS threw: ...`, or with a message if the value can't be turned into JSON, and waits up to 60s for a Promise to settle.
 - **Fixed `sleep` after navigating.** `open` and `go` wait for the page to finish loading.
