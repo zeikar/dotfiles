@@ -26,6 +26,15 @@
       "homepage": "https://github.com/zeikar/dotfiles"
     },
     {
+      "name": "sound-gen",
+      "description": "Generate sound effects, ambience and instrumental music through Codex CLI's Sound plugin, single or many in parallel.",
+      "source": "./claude/.claude/skills",
+      "strict": false,
+      "skills": ["./sound-gen"],
+      "category": "productivity",
+      "homepage": "https://github.com/zeikar/dotfiles"
+    },
+    {
       "name": "visual-review",
       "description": "Drive the running app with the Playwright MCP browser, screenshot the affected screens, and critique the rendering like a harsh designer. Pairs with ui-critics.",
       "source": "./claude/.claude/skills",

@@ -34,6 +34,7 @@ or agents without stowing anything:
 |---|---|---|
 | `shortcuts` | Read, tidy and build Apple Shortcuts | macOS |
 | `image-gen` | Images through Codex CLI or Gemini (`agy`), batch and parallel | `codex` logged in, or `agy` |
+| `sound-gen` | Sound effects, ambience and instrumental music through Codex CLI | `codex` logged in on a paid ChatGPT plan, `jq`; `ffmpeg` for anything but WAV |
 | `visual-review` | Playwright-driven critique of rendered UI | Playwright MCP |
 | `ui-critics` | `aesthetic-critic` and `usability-critic` subagents, for after `visual-review` | Playwright MCP (`usability-critic`) |
 | `chrome` | Drive your logged-in Chrome through AppleScript | macOS, Chrome's *Allow JavaScript from Apple Events* |
@@ -129,6 +130,7 @@ dotfiles/
 │           ├── korean-polish/        # writes and polishes Korean the user posts so it reads human (rules.md; projects add their own)
 │           ├── new-session/          # /new-session only: opens a new vaquita session (e.g. while on Remote Control)
 │           ├── shortcuts/            # reads, tidies and builds Apple Shortcuts (scripts/shortcuts.py)
+│           ├── sound-gen/            # sound effects, ambience and instrumental music via codex's Sound plugin
 │           └── visual-review/        # Playwright MCP rendering critique (reads per-repo visual-review-app companion)
 ├── codex/
 │   └── .codex/
