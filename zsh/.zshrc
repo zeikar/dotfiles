@@ -139,6 +139,9 @@ if [[ -d "$HOME/.local/bin" ]]; then
   path=("$HOME/.local/bin" $path)
 fi
 
+# Claude Code's shell: pass unmatched globs through like bash (grep --include=*.ts)
+[[ -o interactive ]] || setopt no_nomatch
+
 if command -v uv >/dev/null 2>&1; then
   eval "$(uv generate-shell-completion zsh)"
 fi

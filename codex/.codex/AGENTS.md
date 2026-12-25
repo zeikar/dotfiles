@@ -52,6 +52,10 @@ cross-check:
 - Arrays are 1-based; `${arr[0]}` is empty.
 - `:` after an unbraced `$var` may be a modifier (`:h`, `:t`); write `${dir}:tmp`.
 
+`pkill`/`pgrep` options must come before the pattern; after it they are read as
+more patterns. `-f cat` matches every `/Applications/` path. Kill by PID, and
+list with `pgrep -fl` first.
+
 A `\uXXXX` in a tool input is decoded before the shell sees it, even in a
 quoted heredoc; when the literal must survive, build it in code (`chr(92) + "u..."`).
 
