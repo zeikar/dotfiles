@@ -8,6 +8,7 @@ zsh, Brewfile, and macOS defaults.
 
 - `claude/` for Claude Code global configuration (`CLAUDE.md`, `settings.json`, `statusline.sh`, `session-title.sh`, `skills/`, `agents/`)
 - `codex/` for Codex CLI configuration (`AGENTS.md` — the shared global guidelines, which Claude's `CLAUDE.md` imports)
+- `cloud/` for Claude Code cloud sessions (`setup.sh`, `rules.md`); not stowed
 - `zsh/` for shell configuration
 - `git/` for the global git config (`.gitconfig`)
 - `vscode/` keeps the last VS Code settings for reference; VS Code is uninstalled and
@@ -97,6 +98,31 @@ changes, up to fourteen on a fresh Mac; the step stops if a dialog goes unanswer
 60 seconds. Apps missing from the Mac, such as GarageBand before it is installed
 from the App Store, are skipped with a warning.
 
+## Claude Code cloud sessions
+
+Cloud sessions start on a fresh VM without anything from `~`. Paste this into the
+environment's **Setup script** at [claude.ai/code](https://claude.ai/code):
+
+```bash
+#!/bin/bash
+set -o pipefail
+curl -fsSL --retry 3 https://raw.githubusercontent.com/zeikar/dotfiles/main/cloud/setup.sh | bash
+```
+
+`cloud/setup.sh` sets the git identity and installs the global guidelines,
+`cloud/rules.md` and Codex CLI. The default **Limited** network access covers its
+downloads; the environment caches the result for about two days, so a pushed
+change shows up in new sessions after that, or right away if you edit the setup script.
+Plugins come from [claude.ai/customize/plugins](https://claude.ai/customize/plugins), not this script.
+
+To use `image-gen` and `sound-gen` there:
+
+- Add this repo as a marketplace on that page and enable them.
+- Set the environment's network access to **Full**, or stay on **Limited** and allow
+  `auth.openai.com`, `chatgpt.com` and `*.oaiusercontent.com` (sound downloads).
+- Turn on device code login in ChatGPT's security settings. Claude then hands you a
+  link and a code when it first needs one; each new VM needs its own login.
+
 ## Local-only files
 
 Example `~/.zshrc.local`:
@@ -132,6 +158,9 @@ dotfiles/
 │           ├── shortcuts/            # reads, tidies and builds Apple Shortcuts (scripts/shortcuts.py)
 │           ├── sound-gen/            # sound effects, ambience and instrumental music via codex's Sound plugin
 │           └── visual-review/        # Playwright MCP rendering critique (reads per-repo visual-review-app companion)
+├── cloud/             # Claude Code cloud sessions (not stowed)
+│   ├── rules.md       # cloud-only rules, appended to the global CLAUDE.md
+│   └── setup.sh       # environment setup script, fetched from main
 ├── codex/
 │   └── .codex/
 │       └── AGENTS.md  # shared global guidelines (Codex reads it directly, Claude imports it)

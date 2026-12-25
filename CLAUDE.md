@@ -11,6 +11,9 @@ Dotfiles repo, GNU Stow managed. Human docs: see README.md.
   Claude-only §7 "Delegate What Pays". Edit shared rules in AGENTS.md. Keep §7
   out of AGENTS.md: Codex reads it as the explicit request its defaults require
   before spawning sub-agents.
+- Cloud sessions get these same two files through `cloud/setup.sh`, which fetches them
+  from `main`, drops the "This Machine" section by its title, and appends
+  `cloud/rules.md` (cloud-only rules). Keep that title, or update the script.
 - Stow-managed: edit files inside the repo, not the linked copies in `$HOME`.
 - Skills live in `claude/.claude/skills/<name>/`, agents in
   `claude/.claude/agents/<name>.md`. Stow linked both as *whole-dir* symlinks
