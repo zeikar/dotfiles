@@ -47,7 +47,7 @@ codex exec --sandbox read-only --skip-git-repo-check \
 - **`model_reasoning_effort=medium`**: pinned so a global `~/.codex/config.toml` that raised effort does not carry into image jobs.
 - **Copying from `generated_images/` instead of asking codex to save**: codex writes every generation to `~/.codex/generated_images/<session id>/` anyway (the session id is in the log header). Its own `cp` step sometimes mistyped that path, and sometimes the file never left that directory.
 - **"Use the tool exactly once", and keep the first file**: a model that calls the tool a second time to "hand over" its picture draws a different picture from a throwaway prompt. The instruction forbids the second call. If one still happens, the wrapper keeps the first picture and prints `[note] codex generated N images`.
-- **`timeout -f 600`**: a stuck session would otherwise block the caller, and a batch slot, indefinitely. Without `-f`, BSD `timeout` moves codex into its own process group, so stopping the caller would leave codex running and spending quota.
+- **`timeout --foreground 600`**: a stuck session would otherwise block the caller, and a batch slot, indefinitely. Without `--foreground`, `timeout` moves codex into its own process group, so stopping the caller would leave codex running and spending quota.
 
 ## Gemini instead — `scripts/agy_imagegen.sh`
 

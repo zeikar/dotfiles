@@ -67,8 +67,9 @@ ref_note=""
 # effort doesn't carry into image jobs. </dev/null: with stdin open and not a
 # tty (any backgrounded call), codex waits on "Reading additional input from
 # stdin..." forever. timeout 600: a stuck session otherwise holds the caller
-# (and a batch slot) indefinitely. -f: without it BSD timeout moves codex into
-# its own process group, so stopping the caller would leave codex running.
+# (and a batch slot) indefinitely. --foreground: without it timeout moves codex
+# into its own process group, so stopping the caller would leave codex running.
+# Long form because GNU timeout before coreutils 9.6 (Ubuntu 24.04) has no -f.
 #
 # "Exactly once ... do not call it again to return the picture": a model that
 # calls the tool a second time to "hand over" its picture draws a different one
@@ -76,7 +77,7 @@ ref_note=""
 # kept below.
 work=$(mktemp -d "${TMPDIR%/}/codex-imagegen-cwd.XXXXXX") || die "mktemp failed"
 trap 'rm -rf "$work"' EXIT
-timeout -f 600 codex exec \
+timeout --foreground 600 codex exec \
   --sandbox read-only \
   --skip-git-repo-check \
   -c project_doc_max_bytes=0 \

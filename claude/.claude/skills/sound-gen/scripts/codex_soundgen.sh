@@ -109,7 +109,7 @@ fi
 # codex is NOT asked to save the file: `codex exec` has no download tool for
 # Sound results. The signed URL is in the --json event, so it is fetched below.
 # The other flags are explained in the image-gen skill's codex_imagegen.sh.
-timeout -f 1000 codex exec --json \
+timeout --foreground 1000 codex exec --json \
   --sandbox read-only \
   --skip-git-repo-check \
   -c project_doc_max_bytes=0 \

@@ -79,10 +79,10 @@ Reference images in the current directory:$ref_note. Look at them first and pass
 # call has happened when only the top-level agent was told. The rule is
 # therefore spelled out for the subagent too, and the FIRST picture is kept.
 #
-# </dev/null and timeout -f for the same reasons as in codex_imagegen.sh. No
+# </dev/null and timeout --foreground for the same reasons as in codex_imagegen.sh. No
 # --print-timeout: agy's own would fire first and hide the 124 below.
 # --disable-slash-commands: prompt text is never expanded as a command or skill.
-(cd "$work" && exec timeout -f 600 agy -p \
+(cd "$work" && exec timeout --foreground 600 agy -p \
   "Invoke the image-generator subagent exactly once to create the image described below, and include this rule in its brief word for word: call the image generation tool exactly once; do not edit, retry or make variations of the result, even if it is imperfect.$ref_note
 Do not save, copy or convert any files and do not run shell commands: the generated image is collected automatically. Reply with only: DONE
 
