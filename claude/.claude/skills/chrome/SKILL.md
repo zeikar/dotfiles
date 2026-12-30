@@ -17,7 +17,7 @@ description: "Drive the user's own logged-in Google Chrome through AppleScript: 
 C=${CLAUDE_SKILL_DIR}/scripts/chrome.sh
 $C tabs                                # <tab id> TAB <window id> TAB <url> TAB <title>
 id=$($C open "https://example.com")    # new tab, waits for load, prints its id
-wid=$($C tabs | awk -F'\t' '$3 ~ /^https:\/\/(www\.)?x\.com\// {print $2; exit}')  # empty if no window is on x.com
+wid=$($C tabs | grep -E $'\thttps://(www[.])?x[.]com/' | cut -f2 | head -1)  # empty if no window is on x.com
 id=$($C open -w "$wid" "https://x.com/compose/post")             # new tab in that window
 $C js -t "$id" <<'EOF'
 [...document.querySelectorAll("h1")].map(h => h.innerText)
@@ -51,12 +51,14 @@ $C close -t "$id"
 
 ## Working with page UIs
 
+For YouTube Studio, read `${CLAUDE_SKILL_DIR}/references/youtube-studio.md` first: `${CLAUDE_SKILL_DIR}/scripts/youtube.py` uploads a video, fills in its details, and schedules or publishes it.
+
 Synthetic events are `isTrusted=false`. Most sites accept a plain `.value =` plus an `input` event, or `.click()`. These cases needed more:
 
 - **Rich-text editors (X, Draft.js, Lexical).** Dispatch a paste into a freshly opened composer:
   `const d = new DataTransfer(); d.setData("text/plain", text); ed.focus(); ed.dispatchEvent(new ClipboardEvent("paste", {clipboardData: d, bubbles: true, cancelable: true}))`.
   `execCommand("insertText")` with multi-line text, or clearing the DOM by hand, can desync the editor's state. The result is hidden duplicates and a greyed-out submit button. Reload the composer instead of fixing it in place. Read back what the editor shows before submitting; on X the first line has gone missing after a paste.
-- **File uploads.** Build a `File` in the page, put it on the input with `DataTransfer`, then fire `change`. Get the bytes in by embedding them as base64 in the JS file; fetching them from a localhost server failed on x.com.
+- **File uploads.** Build a `File` in the page, put it on the input with `DataTransfer`, then fire `change`. Get the bytes in by embedding them as base64 in the JS file; fetching them from a localhost server failed on x.com. Pass a large file in 6 MB pieces, one `js` call each, and compare its SHA-256 before the `change`, as `load` in `${CLAUDE_SKILL_DIR}/scripts/youtube.py` does.
 - **Changes that don't stick.** If a site ignores synthetic events (a disabled button that stays disabled, a field that reverts), stop and tell the user rather than escalating workarounds, and suggest Claude in Chrome (below).
 
 There are no screenshots here. Read state from the DOM, such as text, `aria-*` attributes and `disabled`, and report what you read. If the answer is only visible on screen (a canvas chart, an image, a layout), or a site ignores synthetic events, suggest Claude in Chrome, which can click and take screenshots with the user's logins. The user has to start it with `claude --chrome`, with the extension installed in the profile that has the login. Don't suggest it for ordinary reads: it costs more tokens.

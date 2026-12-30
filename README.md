@@ -38,7 +38,7 @@ or agents without stowing anything:
 | `sound-gen` | Sound effects, ambience and instrumental music through Codex CLI | `codex` logged in on a paid ChatGPT plan, `jq`; `ffmpeg` for anything but WAV |
 | `visual-review` | Playwright-driven critique of rendered UI | Playwright MCP |
 | `ui-critics` | `aesthetic-critic` and `usability-critic` subagents, for after `visual-review` | Playwright MCP (`usability-critic`) |
-| `chrome` | Drive your logged-in Chrome through AppleScript | macOS, Chrome's *Allow JavaScript from Apple Events* |
+| `chrome` | Drive your logged-in Chrome through AppleScript, with a script for YouTube uploads | macOS, Chrome's *Allow JavaScript from Apple Events*; for YouTube, ffmpeg and Studio in Korean |
 | `korean-polish` | Korean that reads as written by a person; rules tuned to my own corrections | — |
 
 `new-session` stays out: it only opens sessions in my own agent app.
@@ -151,7 +151,7 @@ dotfiles/
 │       │   ├── aesthetic-critic.md   # taste/craft critique of already-captured UI screenshots
 │       │   └── usability-critic.md   # task-scenario usability critique (drives the browser itself)
 │       └── skills/
-│           ├── chrome/               # drives the user's logged-in Chrome via AppleScript (scripts/chrome.sh)
+│           ├── chrome/               # drives the user's logged-in Chrome via AppleScript (scripts/chrome.sh, scripts/youtube.py)
 │           ├── image-gen/            # image generation via codex or agy (Gemini), single/batch/parallel
 │           ├── korean-polish/        # writes and polishes Korean the user posts so it reads human (rules.md; projects add their own)
 │           ├── new-session/          # /new-session only: opens a new vaquita session (e.g. while on Remote Control)
