@@ -115,6 +115,8 @@ function run(argv) {
       for (let i = 1; i <= d.numberOfItems; i++) out.push(value(d.descriptorAtIndex(i)));
       return out;
     }
+    // An object, e.g. the tab that "make new tab" returns: its id.
+    if (d.descriptorType === code("obj ")) return value(d.coerceToDescriptorType(code("reco")).descriptorForKeyword(code("seld")));
     return d.stringValue.js; // booleans become "true" / "false"
   }
 
@@ -130,18 +132,30 @@ function run(argv) {
   const windowById = id => byId("cwin", app, id);
   const activeTab = w => byId("CrTb", w, get(prop(w, "acTa"), "ID  "));
 
+  // Each column is its own event. If a tab opens, closes or moves in between, they no
+  // longer line up and an id gets another tab's URL or window, so read until nothing moved.
+  function tabs() {
+    const layout = () => [get(windows, "ID  "), get(allTabs, "ID  ")];
+    let before = layout();
+    for (let n = 0; n < 50; n++) {
+      const urls = get(allTabs, "URL "), titles = get(allTabs, "pnam"), after = layout();
+      if (JSON.stringify(before) === JSON.stringify(after))
+        return after[1].flatMap((ids, i) => ids.map((id, j) => ({ id, wid: after[0][i], url: urls[i][j], title: titles[i][j] })));
+      before = after;
+      delay(0.05);
+    }
+    throw new Error("Chrome's tabs kept changing while they were being read; try again");
+  }
+
   function find(sel) {
-    const wids = get(windows, "ID  ");
     if (!sel) {
+      const wids = get(windows, "ID  ");
       if (wids.length === 0) throw new Error("no Chrome window is open");
       return activeTab(windowById(wids[0]));
     }
-    const ids = get(allTabs, "ID  "), urls = get(allTabs, "URL ");
     const isId = /^\d+$/.test(sel);
-    for (let i = 0; i < ids.length; i++)
-      for (let j = 0; j < ids[i].length; j++)
-        if (isId ? ids[i][j] === sel : urls[i][j].includes(sel))
-          return byId("CrTb", windowById(wids[i]), ids[i][j]);
+    const t = tabs().find(t => isId ? t.id === sel : t.url.includes(sel));
+    if (t) return byId("CrTb", windowById(t.wid), t.id);
     throw new Error("no tab matches " + JSON.stringify(sel));
   }
 
@@ -157,31 +171,27 @@ function run(argv) {
   }
 
   switch (cmd) {
-    case "tabs": {
-      const wids = get(windows, "ID  ");
-      const ids = get(allTabs, "ID  "), urls = get(allTabs, "URL "), titles = get(allTabs, "pnam");
-      const out = [];
-      for (let i = 0; i < ids.length; i++)
-        for (let j = 0; j < ids[i].length; j++) out.push([ids[i][j], wids[i], urls[i][j], titles[i][j]].join("\t"));
-      return out.join("\n");
-    }
+    case "tabs":
+      return tabs().map(t => [t.id, t.wid, t.url, t.title].join("\t")).join("\n");
     case "open": {
       let t;
       const wids = get(windows, "ID  ");
       if (sel && !wids.includes(sel)) throw new Error("no window with id " + sel);
       // An incognito window has none of the user's logins.
-      const wid = sel || wids[get(windows, "mode").indexOf("normal")];
+      const wid = sel || wids.find(id => get(windowById(id), "mode") === "normal");
       if (wid) {
         const w = windowById(wid);
-        send("corecrel", {
+        // Use the id Chrome answers with: another caller's tab may be the last one by now.
+        const id = send("corecrel", {
           kocl: type("CrTb"),
           insh: record({ kobj: w, kpos: D.descriptorWithEnumCode(code("end ")) }, "insl"),
           prdt: record({ "URL ": text(arg) }),
         });
-        t = byId("CrTb", w, get(every("CrTb", w), "ID  ").pop());
+        t = byId("CrTb", w, id);
       } else {
-        send("corecrel", { kocl: type("cwin") });
-        t = activeTab(windowById(get(windows, "ID  ")[0]));
+        const w = windowById(send("corecrel", { kocl: type("cwin") }));
+        // Its first tab, not the active one: another caller may have added a tab here already.
+        t = byId("CrTb", w, get(every("CrTb", w), "ID  ")[0]);
         setUrl(t, arg);
       }
       waitLoad(t);
