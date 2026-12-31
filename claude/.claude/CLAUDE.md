@@ -2,9 +2,8 @@
 
 ## 7. Delegate What Pays
 
-**Hand off what a sub-agent does better than you - not everything, not nothing.**
+**Hand off what a sub-agent does better than you:**
 
-Hand off:
 - Work whose intermediate output is large and whose result is small: answering a
   question from more than about five files, or two in another repo; reading
   through long changelogs, history, logs or test output; several screenshots.

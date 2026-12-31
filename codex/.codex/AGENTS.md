@@ -34,12 +34,10 @@ what went stale.
 
 ## 4. Efficient Search
 
-**Never scan broad filesystem roots. Narrow scope first.**
-
-- No `find` / `grep` over `$HOME`, `/`, or other huge unscoped roots.
-  Bad: `find /Users/zeikar -path '*sdk/testsuite*' -name '*.go'`
-- Locate the relevant subtree first (list one level, follow the path), then search inside it.
-- If a wide search is truly unavoidable, bound it (`-maxdepth`, a known root) and say why.
+**Never run `find` / `grep` over `$HOME`, `/` or another huge root.**
+Locate the relevant subtree first (list one level, follow the path) and search
+inside it. If a wide search is truly unavoidable, bound it (`-maxdepth`, a known
+root) and say why.
 
 ## 5. This Machine
 
