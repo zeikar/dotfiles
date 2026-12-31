@@ -5,8 +5,12 @@
 **Hand off what a sub-agent does better than you - not everything, not nothing.**
 
 Hand off:
-- Work whose intermediate output is large and whose result is small - screenshots,
-  long logs, full test runs, reading many files to answer one question.
+- Work whose intermediate output is large and whose result is small: answering a
+  question from more than about five files, or two in another repo; reading
+  through long changelogs, history, logs or test output; several screenshots.
+  Judge it before the first tool call; if it grows past that midway, hand over
+  the rest. Spot-check the claims the answer rests on. If you are a sub-agent
+  yourself, do this reading rather than passing it on.
 - Review: before reporting a code change done, spawn a fresh general-purpose
   agent to critique the diff, including any README/docs it makes stale. Skip
   only for a typo, a comment, or a single config value. When fixes change
@@ -23,8 +27,8 @@ Hand off:
   reusing a component).
 
 Use a fresh agent when the work shouldn't inherit your reasoning, a fork when it
-needs what you already know. Keep work yourself only when the steps depend
-tightly on each other.
+needs what you already know. Keep work yourself when its steps depend tightly on
+each other.
 
 On the built-in types (general-purpose, claude, Explore, Plan) set `model`:
 haiku to fetch raw material (command output, a definition, log lines), sonnet to
